@@ -1,65 +1,74 @@
-import Image from "next/image";
+import Link from 'next/link';
+import BookingForm from '@/components/BookingForm';
 
+/**
+ * Home Page - Booking Form
+ * This page displays the appointment booking form
+ */
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+      {/* Header Navigation */}
+      <header className="bg-gradient-to-r from-slate-900 to-slate-800 border-b border-cyan-500/20 shadow-lg">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex justify-between items-center">
+          <div className="flex items-center gap-3">
+            <div className="text-3xl">📅</div>
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+              Appointment Scheduler
+            </h1>
+          </div>
+          <Link
+            href="/appointments"
+            className="px-6 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white rounded-lg transition duration-300 font-semibold shadow-lg transform hover:scale-105"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            View Appointments
+          </Link>
+        </nav>
+      </header>
+
+      {/* Main Content */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-2xl p-8 md:p-12 border border-cyan-500/20 backdrop-blur-sm">
+          <div className="mb-10">
+            <h2 className="text-4xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent mb-4">
+              Schedule Your Perfect Appointment
+            </h2>
+            <p className="text-gray-300 text-lg leading-relaxed">
+              Fill out the form below to book your appointment. Get instant confirmation and manage all your appointments in one place.
+            </p>
+          </div>
+
+          {/* Booking Form Component */}
+          <BookingForm />
         </div>
-      </main>
-    </div>
+
+        {/* Footer Info */}
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl shadow-lg p-6 border border-cyan-500/10 hover:border-cyan-500/30 transition hover:shadow-cyan-500/20">
+            <div className="text-4xl mb-3">✨</div>
+            <h3 className="font-bold text-cyan-400 mb-2 text-lg">Quick & Easy</h3>
+            <p className="text-gray-400 text-sm">
+              Simple form that takes just 60 seconds to complete.
+            </p>
+          </div>
+
+          <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl shadow-lg p-6 border border-cyan-500/10 hover:border-cyan-500/30 transition hover:shadow-cyan-500/20">
+            <div className="text-4xl mb-3">🔒</div>
+            <h3 className="font-bold text-blue-400 mb-2 text-lg">Secure</h3>
+            <p className="text-gray-400 text-sm">
+              Your data is protected with industry-standard security.
+            </p>
+          </div>
+
+          <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl shadow-lg p-6 border border-cyan-500/10 hover:border-cyan-500/30 transition hover:shadow-cyan-500/20">
+            <div className="text-4xl mb-3">⚡</div>
+            <h3 className="font-bold text-purple-400 mb-2 text-lg">Instant</h3>
+            <p className="text-gray-400 text-sm">
+              Get instant confirmation of your booking immediately.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
   );
 }
